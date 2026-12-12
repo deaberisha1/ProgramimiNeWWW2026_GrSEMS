@@ -441,7 +441,35 @@
 .dark .prof-notat-text-6 {
   color: var(--red-dark);
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
+.prof-notat-th:first-child,
+.prof-notat-cell {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #FFF;
+  box-shadow: 1px 0 0 var(--gray-200);
+  text-align: left;
+}
+
+.prof-notat-cell {
+  font-weight: 400;
+}
+
+.dark .prof-notat-th:first-child,
+.dark .prof-notat-cell {
+  background: var(--gray-900);
+  box-shadow: 1px 0 0 var(--gray-800);
+}
 /* ---------- Responsive ---------- */
 
 @media (min-width: 640px) {

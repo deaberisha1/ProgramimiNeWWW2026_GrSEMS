@@ -2,3 +2,4 @@
    Each page/component imports its own stylesheet next to it. */
 @import "./variables.css";
 @import "./base.css";
+@import "./print.css";

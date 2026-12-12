@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Download, FileText, ChevronDown, Lock, Printer, Search } from "lucide-react";
 import { api } from "../../api";
+import { flushSync } from "react-dom";
+
 import "./Vertetimet.css";
 
 function DocumentPreview({ lloji, gjuha }) {
@@ -105,6 +107,23 @@ export function Vertetimet() {
   const [lloji, setLloji] = useState("Vërtetim i statusit studentor");
   const [gjuha, setGjuha] = useState("Shqip");
   const [arsyeja, setArsyeja] = useState("");
+
+  const [printItem, setPrintItem] = useState(null);
+
+  function printCertificate() {
+    document.body.classList.add("print-certificate");
+    window.addEventListener(
+      "afterprint",
+      () => document.body.classList.remove("print-certificate"),
+      { once: true }
+    );
+    window.print();
+  }
+
+  function printFromHistory(item) {
+    flushSync(() => setPrintItem(item)); // render it before the dialog opens
+    printCertificate();
+  }
 
   const llojet = [
     "Vërtetim i statusit studentor",
@@ -285,6 +304,9 @@ export function Vertetimet() {
               </h3>
               <div className="vertetimet-box-15">
                 <DocumentPreview lloji={lloji} gjuha={gjuha} />
+                <button type="button" className="vertetimet-btn-print" onClick={printCertificate}>
+                  <Printer size={16} /> Printo
+                </button>
               </div>
             </div>
           </div>
@@ -339,16 +361,26 @@ export function Vertetimet() {
                     }`}>
                       {item.statusi}
                     </span>
-                    <button className="vertetimet-btn-8">
+                    <button type="button" className="vertetimet-btn-8" aria-label="Shkarko vërtetimin">
                       <Download size={16} />
                     </button>
-                    <button className="vertetimet-btn-9">
+                    <button
+                      type="button"
+                      className="vertetimet-btn-9"
+                      aria-label="Printo vërtetimin"
+                      onClick={() => printFromHistory(item)}
+                    >
                       <Printer size={16} />
                     </button>
                   </div>
                 </div>
               ))}
             </div>
+            {printItem && (
+                <div className="vertetimet-print-only">
+                  <DocumentPreview lloji={printItem.lloji} gjuha={printItem.gjuha} />
+                </div>
+            )}
           </div>
         )}
       </div>
