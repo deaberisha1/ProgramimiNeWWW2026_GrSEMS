@@ -22,8 +22,11 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { SmartSearch } from "../components/SmartSearch";
+import { MesatarjaSimulator } from "../components/MesatarjaSimulator";
+import { mesatarjaPeshuar } from "../utils/notat";
 import { transcript as allResults } from "../data/student";
 import "./Transkripta.css";
+import { useSearchParams } from "react-router";
 
 const GRADE_COLORS = {
   "Nota 6":  "#93C5FD",
@@ -114,8 +117,24 @@ const sessions = ["Të gjitha", "Qershor 2026", "Janar 2026", "Qershor 2025", "J
 const GRADE_OPTIONS = [6, 7, 8, 9, 10];
 
 export function Transkripta() {
-  const [searchTerm, setSearchTerm]           = useState("");
-  const [selectedSession, setSelectedSession] = useState("Të gjitha");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchTerm = searchParams.get("q") ?? "";
+  const rawSession = searchParams.get("sesioni");
+  const selectedSession = sessions.includes(rawSession) ? rawSession : "Të gjitha";
+
+  const updateParam = (key, value, defaultValue, replace = false) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value && value !== defaultValue) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace }
+    );
+  };
+  const setSearchTerm = (v) => updateParam("q", v, "", true);
+  const setSelectedSession = (s) => updateParam("sesioni", s, "Të gjitha");
   const [activeFilter, setActiveFilter]       = useState("all");
   const [currentPage, setCurrentPage]         = useState(1);
   const rowsPerPage = 8;
@@ -190,9 +209,8 @@ export function Transkripta() {
 
   const passed     = allResults.filter((r) => r.nota !== null);
   const remaining  = allResults.filter((r) => r.nota === null);
-  const avgGrade   = passed.length
-    ? (passed.reduce((acc, r) => acc + (r.nota ?? 0), 0) / passed.length).toFixed(2)
-    : "—";
+  const avgRaw     = mesatarjaPeshuar(allResults);
+  const avgGrade   = avgRaw !== null ? avgRaw.toFixed(2) : "—";
   const totalEcts  = passed.reduce((acc, r) => acc + r.ects, 0);
   const highGrade  = passed.length ? Math.max(...passed.map((r) => r.nota ?? 0)) : 0;
   const lowGrade   = passed.length ? Math.min(...passed.map((r) => r.nota ?? 0)) : 0;
@@ -335,7 +353,7 @@ export function Transkripta() {
             ))}
           </div>
         </div>
-
+        <MesatarjaSimulator lendet={allResults} />    
         {/* REZULTATET — interactive filter chips */}
         <div className="transkripta-box-5">
           <div className="transkripta-row-4">

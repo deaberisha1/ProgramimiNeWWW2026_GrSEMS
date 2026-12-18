@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { CreditCard, FileText, Download, ChevronDown, Search, Lock, CheckCircle2, XCircle, Clock, Smartphone, Wallet, Globe, Award, GraduationCap, ArrowLeft, Mail, Receipt } from "lucide-react";
 import { paymentHistory as history } from "../data/student";
+import { useSortableTable } from "../components/useSortableTable";
+import { SortableTh } from "../components/SortableTh";
+import { krahasoNumra, krahasoTekst, krahasoDatat } from "../utils/sort";
 import "./Pagesat.css";
 
 /* ─── Data ─────────────────────────────────────────────────────────────────── */
@@ -58,6 +61,22 @@ const paymentMethods = [
   { id: "google", label: "Google Pay",               sub: "Paguaj me llogari Google",    icon: Wallet,     color: "#4285F4" },
 ];
 
+const HISTORY_HEADERS = [
+  { label: "Lloji i pagesës", key: "label" },
+  { label: "Data", key: "date" },
+  { label: "Metoda" },
+  { label: "Shuma", key: "amount" },
+  { label: "Statusi", key: "status" },
+  { label: "" },
+];
+
+const HISTORY_KRAHASUESIT = {
+  label: krahasoTekst,
+  date: krahasoDatat,
+  amount: krahasoNumra,
+  status: krahasoTekst,
+};
+
 /* ─── Helpers ────────────────────────────────────────────────────────────── */
 
 function fmt(n) {
@@ -99,6 +118,11 @@ export function Pagesat() {
   const [searchQ, setSearchQ]             = useState("");
   const [success, setSuccess]             = useState(false);
   const dropdownRef                       = useRef(null);
+  const { sortedRows, sortBy, ariaSort } = useSortableTable(
+    history,
+    { key: "date", dir: "desc" },
+    HISTORY_KRAHASUESIT
+  );
 
   const txnId = "TXN-2026-00481";
   const txnDate = "20 Maj 2026, 14:37";
@@ -436,15 +460,26 @@ export function Pagesat() {
             <table className="pagesat-table">
               <thead>
                 <tr className="pagesat-row-9">
-                  {["Lloji i pagesës", "Data", "Metoda", "Shuma", "Statusi", ""].map((h) => (
-                    <th key={h} className="pagesat-th">
-                      {h}
-                    </th>
-                  ))}
+                  {HISTORY_HEADERS.map((h) =>
+                    h.key ? (
+                      <SortableTh
+                        key={h.key}
+                        label={h.label}
+                        colKey={h.key}
+                        sortBy={sortBy}
+                        ariaSort={ariaSort}
+                        className="pagesat-th"
+                      />
+                    ) : (
+                      <th key={h.label || "actions"} className="pagesat-th">
+                        {h.label}
+                      </th>
+                    )
+                  )}
                 </tr>
               </thead>
               <tbody>
-                {history.map((h, i) => (
+                {sortedRows.map((h, i) => (
                   <tr
                     key={h.id}
                     className={`pagesat-row-10 ${i < history.length - 1 ? "pagesat-row-11" : ""}`}

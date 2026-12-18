@@ -1,7 +1,18 @@
 import { useState } from "react";
 import { Search, Download, X } from "lucide-react";
 import { PROF_COURSES, STUDENTS_BY_COURSE } from "../../data/professor";
+import { useSortableTable } from "../../components/useSortableTable";
+import { SortableTh } from "../../components/SortableTh";
+import { krahasoNumra, krahasoTekst } from "../../utils/sort";
 import "./ProfStudentet.css";
+
+const KRAHASUESIT = {
+  name: krahasoTekst,
+  studentId: krahasoTekst,
+  attendance: krahasoNumra,
+  points: krahasoNumra,
+  status: krahasoTekst,
+};
 
 export function ProfStudentet() {
   const [courseId, setCourseId] = useState(PROF_COURSES[0].id);
@@ -11,6 +22,8 @@ export function ProfStudentet() {
   const students = (STUDENTS_BY_COURSE[courseId] || []).filter(
     (s) => s.name.toLowerCase().includes(search.toLowerCase()) || s.studentId.includes(search)
   );
+
+  const { sortedRows, sortBy, ariaSort } = useSortableTable(students, null, KRAHASUESIT);
 
   const statusBadge = (s) => {
     if (s === "Aktiv") return "prof-studentet-status-badge";
@@ -64,16 +77,16 @@ export function ProfStudentet() {
             <thead>
               <tr className="prof-studentet-row-3">
                 <th className="prof-studentet-th">Nr.</th>
-                <th className="prof-studentet-th">Emri</th>
-                <th className="prof-studentet-th">Nr. Studentor</th>
-                <th className="prof-studentet-th">Vijueshmëria</th>
-                <th className="prof-studentet-th">Pikët</th>
-                <th className="prof-studentet-th">Statusi</th>
+                <SortableTh label="Emri" colKey="name" sortBy={sortBy} ariaSort={ariaSort} className="prof-studentet-th" />
+                <SortableTh label="Nr. Studentor" colKey="studentId" sortBy={sortBy} ariaSort={ariaSort} className="prof-studentet-th" />
+                <SortableTh label="Vijueshmëria" colKey="attendance" sortBy={sortBy} ariaSort={ariaSort} className="prof-studentet-th" />
+                <SortableTh label="Pikët" colKey="points" sortBy={sortBy} ariaSort={ariaSort} className="prof-studentet-th" />
+                <SortableTh label="Statusi" colKey="status" sortBy={sortBy} ariaSort={ariaSort} className="prof-studentet-th" />
                 <th className="prof-studentet-th"></th>
               </tr>
             </thead>
             <tbody>
-              {students.map((s) => (
+              {sortedRows.map((s) => (
                 <tr key={s.studentId} className="prof-studentet-row-4">
                   <td className="prof-studentet-cell">{s.nr}</td>
                   <td className="prof-studentet-cell-2">{s.name}</td>

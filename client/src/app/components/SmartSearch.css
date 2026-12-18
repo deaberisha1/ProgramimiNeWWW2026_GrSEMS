@@ -67,6 +67,14 @@
   color: #FFF;
 }
 
+.smart-search-btn-2--active {
+  background-color: var(--gray-100);
+}
+
+.dark .smart-search-btn-2--active {
+  background-color: var(--gray-800);
+}
+
 .smart-search-popup {
   position: absolute;
   top: calc(100% + 6px);
