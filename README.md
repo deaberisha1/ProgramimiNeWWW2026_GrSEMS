@@ -1,14 +1,114 @@
-# SEMS 2.0 — Student Portal
+# SEMS 2.0 — Katalogu i lendeve
 
-Frontend-only web application for the University of Prishtina student portal.
+Projekt final per lenden **Programimi ne WWW 2026**.
 
-**Tech stack:** React 18 + Vite + React Router + plain CSS
+**Autoret:** Dea Berisha, Nysret, Dion
 
-All data is loaded from local JSON files — no backend or database required.
+Tema e projektit eshte katalogu i lendeve te Fakultetit te Shkencave Matematike dhe
+Natyrore. Qellimi eshte qe nje kandidat ose student te shohe lendet e ofruara, kreditet
+ECTS dhe profesoret pergjegjes pa pasur nevoje per llogari, dhe te llogarise mesataren
+e peshuar para se te regjistroje semestrin.
 
----
+Projekti ka dy pjese ne te njejten repo:
 
-## How to run
+1. **Faqet publike** ne root — HTML, CSS dhe JavaScript i paster, pa build step.
+2. **Portali SEMS** ne `client/` — aplikacion React + Vite per studentin dhe profesorin.
+
+Te dy pjeset perdorin te njejtat ngjyra dhe radius, prandaj duken si nje produkt i vetem.
+Vlerat e design tokens jane kopjuar nga `client/src/styles/variables.css` ne `:root` te
+`css/style.css`.
+
+## Si te hapet projekti
+
+Faqet publike hapen direkt me double-click, pa npm dhe pa server:
+
+```
+index.html
+```
+
+Nga menyja e cdo faqeje, linku **Hyr ne portal** con te aplikacioni React ne `client/`.
+
+## Struktura
+
+```
+index.html        ballina dhe llogaritesi i mesatares
+katalogu.html     gjashte lendet, kerkimi dhe filtrimi
+kontakti.html     formulari i kontaktit
+css/style.css     i gjithe CSS
+js/script.js      i gjithe JavaScript
+images/           kater SVG origjinale
+client/           portali React (pjesa e dyte)
+```
+
+## Funksionalitetet ne JavaScript
+
+**A. Kerkimi dhe filtrimi i lendeve** (`katalogu.html`). Gjashte kartelat e lendeve jane
+te shkruara direkt ne HTML. JavaScript lexon titullin nga `.lenda-titulli` dhe kategorine
+nga atributi `data-kategori`, pastaj vetem i fsheh ose i shfaq kartelat. Kerkimi sipas
+titullit dhe filtrimi sipas kategorise punojne bashke. Numeruesi tregon sa lende duken,
+kur nuk ka perputhje shfaqet nje mesazh i qarte, dhe butoni "Rishfaq te gjitha" i kthen
+te gjitha kartelat.
+
+**B. Validimi i formularit** (`kontakti.html`). Ne submit therritet `preventDefault()`,
+prandaj asgje nuk dergohet. Pervec atributeve `required` te HTML-se, JavaScript kontrollon
+gjate shtesa: emri duhet te kete se paku 3 karaktere pas `trim()`, email-i duhet te kaloje
+nje regex, numri studentor duhet te kete vetem shifra, dhe mesazhi se paku 10 karaktere.
+Gabimet shfaqen nen secilen fushe ne faqe, pa `alert`, dhe fusha e pare me gabim merr
+fokusin. Kur te dhenat jane te sakta, shfaqet nje permbledhje qe e thote qarte se eshte
+vetem demonstrim: pa email, pa server dhe pa ruajtje.
+
+**C. Llogaritesi i mesatares se peshuar** (`index.html`). Perdoruesi fut noten dhe ECTS
+per disa lende dhe mund te shtoje ose heqe rreshta. Mesatarja llogaritet duke peshuar cdo
+note me kreditet e saj. Nota jashte intervalit 6–10, nota jo e plote dhe ECTS jo-numerik
+ose bosh japin mesazh gabimi per secilin rresht. Logjika eshte marre si referece nga
+`client/src/app/utils/notat.js` dhe eshte rishkruar si JavaScript i paster, pa `import`
+dhe pa `export`. Skedari origjinal nuk eshte prekur.
+
+Nuk perdoret `localStorage`, `fetch`, API, React, asnje librari e jashtme dhe asnje
+build step.
+
+## Ndarja e punes
+
+| Kush | Cfare | Commit-et |
+|---|---|---|
+| Dion | Backend-i fillestar, validimi, struktura semantike e faqeve, tabelat e renditshme, simulatori i mesatares dhe unit testet | `03ff3db`, `2c18abf`, `bf4b1a9`, `5764ead`, `e0040c4` |
+| Nysret | Meta tags dhe favicon, labels dhe aria-label per filtrat, caption dhe scope ne tabela, elementet semantike, faqja 404 | `0d51f4a`, `33d6ff0`, `fa1dcec`, `8d4ec2e` |
+| Dea | Migrimi ne frontend-only me JSON, konfigurimi per Vercel, faqet publike ne root | `9ecebf3`, `4bab16b` |
+
+Puna e perbashket: bashkimi i degeve `nysret` dhe `dion/frontend` ne `main` u be bashke,
+duke zgjidhur konfliktet ne `Konsultime.jsx`, `Pagesat.jsx`, `Vertetimet.jsx`,
+`ProfStudentet.jsx` dhe `package.json` (commit-et `daf0c3b` dhe `e212491`). Dizajni i
+faqeve publike u dakordua ne grup qe te perputhet me portalin.
+
+## Burimet dhe licencat e imazheve
+
+Te kater imazhet jane SVG origjinale, te vizatuara nga grupi me dore ne kod:
+`logo-sems.svg`, `hero-studimet.svg`, `katalogu-kerkimi.svg`, `kontakti-mesazhi.svg`.
+Nuk perdoret asnje imazh nga interneti, asnje hotlink dhe asnje stock photo, prandaj nuk
+ka licence te palodhur te trete. Imazhet mund te riperdoren lirisht brenda projektit.
+
+## Deklarimi i perdorimit te AI-se
+
+Per kete projekt eshte perdorur **Claude Code (Anthropic)**. AI-ja ndihmoi te:
+
+- struktura fillestare e tri faqeve HTML dhe e stylesheet-it,
+- rishkrimi i logjikes se mesatares nga React ne JavaScript i paster,
+- migrimi i portalit nga Express + MongoDB ne frontend-only me JSON,
+- zgjidhja e konflikteve gjate bashkimit te degeve.
+
+Cdo gje eshte verifikuar nga grupi: faqet jane hapur ne browser dhe jane testuar ne
+gjeresi 360px dhe 1000px, kerkimi dhe filtrimi jane provuar me rezultate dhe pa
+rezultate, formulari eshte testuar me te dhena te gabuara dhe te sakta, llogaritesi eshte
+provuar me note 11 dhe me ECTS bosh, navigimi eshte bere vetem me Tab, dhe burimi i
+HTML-se eshte kontrolluar qe gjashte kartelat te jene vertet ne HTML. Build-i dhe te 13
+unit testet e portalit jane ekzekutuar dhe kalojne.
+
+## Portali React ne client/
+
+Portali eshte i publikuar ne https://sems-2-0-client.vercel.app/ dhe linku **Hyr ne portal**
+ne menyne e cdo faqeje publike con atje, ne nje tab te ri.
+
+Mund te startohet edhe lokalisht:
 
 ```bash
 cd client
@@ -16,27 +116,12 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173**
+Hapet ne http://localhost:5173
 
-| Demo account | ID | Password |
+| Llogari demo | ID | Fjalekalimi |
 |---|---|---|
 | Student | `111` | `student123` |
-| Professor | `000` | `profesor123` |
+| Profesor | `000` | `profesor123` |
 
----
-
-## Deploy on Vercel
-
-1. Push the repo to GitHub
-2. Import the project in Vercel
-3. Vercel reads `vercel.json` automatically — no extra configuration needed
-
----
-
-## Build
-
-```bash
-npm run build --prefix client
-```
-
-The built files are output to `client/dist`.
+Build-i i portalit: `npm run build --prefix client`, output ne `client/dist`.
+Testet: `npm test --prefix client`.

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gjashte lendet e ofruara ne vitin e trete, me kerkim sipas titullit dhe filtrim sipas kategorise.">
+  <title>Katalogu i lëndëve — SEMS 2.0</title>
+  <link rel="icon" href="images/logo-sems.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Kalo te përmbajtja</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo-sems.svg" alt="Logo e SEMS 2.0: kapelë diplomimi mbi sfond blu" width="32" height="32">
+        <span class="brand-name">SEMS 2.0</span>
+      </a>
+      <nav class="site-nav" aria-label="Menyja kryesore">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Ballina</a></li>
+          <li><a class="nav-link is-active" href="katalogu.html" aria-current="page">Katalogu</a></li>
+          <li><a class="nav-link" href="kontakti.html">Kontakti</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="https://sems-2-0-client.vercel.app/" target="_blank" rel="noopener">Hyr në portal</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Katalogu i lëndëve</h1>
+        <p>
+          Gjashtë lëndët e ofruara në vitin e tretë të programit Informatikë.
+          Kërkoni sipas titullit ose filtroni sipas kategorisë për të gjetur lëndën
+          që ju intereson.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Lëndët e ofruara</h2>
+
+        <fieldset class="fieldset">
+          <legend class="legend-label">Kërko dhe filtro</legend>
+          <div class="filtrat">
+            <div class="field">
+              <label for="kerko">Kërko sipas titullit të lëndës</label>
+              <input type="search" id="kerko" name="kerko" placeholder="p.sh. programim" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="kategoria">Kategoria</label>
+              <select id="kategoria" name="kategoria">
+                <option value="te-gjitha">Të gjitha kategoritë</option>
+                <option value="informatike">Informatikë</option>
+                <option value="matematike">Matematikë</option>
+                <option value="siguri">Siguri</option>
+              </select>
+            </div>
+            <div class="filtrat-veprimet">
+              <button type="button" class="btn btn-secondary" id="rishfaq">Rishfaq të gjitha</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="rezultatet-info">
+          <p id="numeruesi" aria-live="polite">6 nga 6 lëndë</p>
+        </div>
+
+        <div class="grid-cards grid-cards-3" id="lista-lendeve">
+          <article class="card lenda" data-kategori="informatike">
+            <div class="lenda-meta">
+              <span class="badge">Informatikë</span>
+              <span class="lenda-ects">6 ECTS</span>
+            </div>
+            <h3 class="lenda-titulli">Programim në WWW</h3>
+            <p>
+              Ndërtimi i ueb-faqeve me HTML semantik, CSS responsiv dhe JavaScript pa
+              librari. Përfshin formularët, validimin në klient dhe qasshmërinë.
+            </p>
+            <p class="lenda-profesori">Prof. Dr. Korab Rrmoku</p>
+          </article>
+
+          <article class="card lenda" data-kategori="informatike">
+            <div class="lenda-meta">
+              <span class="badge">Informatikë</span>
+              <span class="lenda-ects">6 ECTS</span>
+            </div>
+            <h3 class="lenda-titulli">Bazat e të Dhënave</h3>
+            <p>
+              Modelimi relacional, normalizimi dhe gjuha SQL. Studentët projektojnë
+              një bazë të dhënash të plotë dhe shkruajnë pyetësorë mbi të.
+            </p>
+            <p class="lenda-profesori">Prof. Dr. Eliot Bytyçi</p>
+          </article>
+
+          <article class="card lenda" data-kategori="informatike">
+            <div class="lenda-meta">
+              <span class="badge">Informatikë</span>
+              <span class="lenda-ects">7 ECTS</span>
+            </div>
+            <h3 class="lenda-titulli">Algoritme dhe Struktura të Dhënash</h3>
+            <p>
+              Listat, pemët, grafet dhe tabelat hash, bashkë me analizën e
+              kompleksitetit kohor dhe hapësinor të algoritmeve të renditjes.
+            </p>
+            <p class="lenda-profesori">Prof. Dr. Artan Berisha</p>
+          </article>
+
+          <article class="card lenda" data-kategori="matematike">
+            <div class="lenda-meta">
+              <span class="badge badge-matematike">Matematikë</span>
+              <span class="lenda-ects">5 ECTS</span>
+            </div>
+            <h3 class="lenda-titulli">Matematikë Diskrete</h3>
+            <p>
+              Logjika, bashkësitë, relacionet dhe teoria e grafeve si bazë formale
+              për provimin e saktësisë së algoritmeve.
+            </p>
+            <p class="lenda-profesori">Prof. Dr. Faton Berisha</p>
+          </article>
+
+          <article class="card lenda" data-kategori="matematike">
+            <div class="lenda-meta">
+              <span class="badge badge-matematike">Matematikë</span>
+              <span class="lenda-ects">5 ECTS</span>
+            </div>
+            <h3 class="lenda-titulli">Statistikë dhe Probabilitet</h3>
+            <p>
+              Shpërndarjet, testimi i hipotezave dhe regresioni linear, me ushtrime
+              mbi të dhëna reale nga matjet universitare.
+            </p>
+            <p class="lenda-profesori">Prof. Dr. Bujar Fejzullahu</p>
+          </article>
+
+          <article class="card lenda" data-kategori="siguri">
+            <div class="lenda-meta">
+              <span class="badge badge-siguri">Siguri</span>
+              <span class="lenda-ects">6 ECTS</span>
+            </div>
+            <h3 class="lenda-titulli">Siguria e Sistemeve Kompjuterike</h3>
+            <p>
+              Kriptografia praktike, autentikimi dhe dobësitë më të shpeshta të
+              aplikacioneve në ueb, përfshirë mbrojtjen nga XSS dhe SQL injection.
+            </p>
+            <p class="lenda-profesori">Prof. Dr. Blerim Rexha</p>
+          </article>
+        </div>
+
+        <div class="mesazh-bosh" id="pa-rezultate" hidden>
+          <strong>Nuk u gjet asnjë lëndë</strong>
+          <p>
+            Asnjë lëndë nuk i përgjigjet kërkimit dhe kategorisë së zgjedhur.
+            Provoni një fjalë tjetër ose shtypni “Rishfaq të gjitha”.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container split">
+        <div>
+          <h2>Si t'i zgjidhni lëndët e semestrit</h2>
+          <ol class="lista-thjeshte">
+            <li><strong>Kontrolloni parakushtet.</strong> Disa lëndë kërkojnë provime të kaluara nga viti paraprak.</li>
+            <li><strong>Mblidhni 30 ECTS.</strong> Një semestër i rregullt duhet të arrijë tridhjetë kredite.</li>
+            <li><strong>Baraspeshoni ngarkesën.</strong> Mos i merrni të gjitha lëndët me shumë ECTS në të njëjtin semestër.</li>
+            <li><strong>Simuloni mesataren.</strong> Përdorni llogaritësin në ballinë për të parë efektin e notave të pritura.</li>
+            <li><strong>Regjistrohuni në portal.</strong> Regjistrimi zyrtar bëhet brenda afatit në portalin SEMS.</li>
+          </ol>
+        </div>
+        <div class="split-figure">
+          <img src="images/katalogu-kerkimi.svg" alt="Ilustrim i fushës së kërkimit me katër rezultate lëndësh nën të" width="360" height="200">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SEMS 2.0 — projekt studentor, Programimi në WWW 2026.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Ballina</a></li>
+        <li><a href="katalogu.html">Katalogu</a></li>
+        <li><a href="kontakti.html">Kontakti</a></li>
+        <li><a href="https://sems-2-0-client.vercel.app/" target="_blank" rel="noopener">Hyr në portal</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

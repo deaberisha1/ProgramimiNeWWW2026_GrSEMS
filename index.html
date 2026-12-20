@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SEMS 2.0 — katalogu publik i lendeve dhe portali i studentit i Universitetit te Prishtines.">
+  <title>SEMS 2.0 — Ballina e katalogut te lendeve</title>
+  <link rel="icon" href="images/logo-sems.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Kalo te përmbajtja</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo-sems.svg" alt="Logo e SEMS 2.0: kapelë diplomimi mbi sfond blu" width="32" height="32">
+        <span class="brand-name">SEMS 2.0</span>
+      </a>
+      <nav class="site-nav" aria-label="Menyja kryesore">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Ballina</a></li>
+          <li><a class="nav-link" href="katalogu.html">Katalogu</a></li>
+          <li><a class="nav-link" href="kontakti.html">Kontakti</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="https://sems-2-0-client.vercel.app/" target="_blank" rel="noopener">Hyr në portal</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="hero-eyebrow">Viti akademik 2025/26</p>
+          <h1>Katalogu i lëndëve të Fakultetit të Shkencave Matematike dhe Natyrore</h1>
+          <p>
+            Shikoni lëndët e ofruara, kreditet ECTS dhe profesorët përgjegjës para se
+            të regjistroni semestrin. Pastaj hyni në portalin SEMS për notat, pagesat
+            dhe konsultimet tuaja.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="katalogu.html">Shfleto katalogun</a>
+            <a class="btn btn-secondary" href="kontakti.html">Pyet administratën</a>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <img src="images/hero-studimet.svg" alt="Ilustrim i dritares së portalit me katër kartela lëndësh të ngjyrosura" width="360" height="240">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Çfarë gjeni këtu</h2>
+          <p>
+            Faqet publike janë hapi i parë: informata të hapura për çdo kandidat dhe
+            student, pa nevojë për llogari.
+          </p>
+        </div>
+        <div class="grid-cards grid-cards-3">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">1</span>
+            <h3>Katalogu i plotë i lëndëve</h3>
+            <p>
+              Gjashtë lëndë të vitit të tretë me përshkrim, kredite ECTS dhe
+              profesorin përgjegjës, me kërkim dhe filtrim sipas kategorisë.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">2</span>
+            <h3>Llogaritësi i mesatares</h3>
+            <p>
+              Llogarisni mesataren e peshuar sipas ECTS para se të vendosni cilat
+              lëndë t'i regjistroni këtë semestër.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">3</span>
+            <h3>Kontakt me administratën</h3>
+            <p>
+              Formulari i kontaktit ju lejon të dërgoni pyetje rreth regjistrimit,
+              orarit ose dokumenteve zyrtare.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="llogaritesi">
+      <div class="container">
+        <div class="section-head">
+          <h2>Llogaritësi i mesatares së peshuar</h2>
+          <p>
+            Shkruani notën dhe kreditet ECTS për secilën lëndë. Mesatarja llogaritet
+            duke peshuar çdo notë me kreditet e saj, njësoj si në portalin SEMS.
+          </p>
+        </div>
+
+        <form class="panel" id="forma-llogaritesit" novalidate>
+          <fieldset class="fieldset">
+            <legend class="legend-label">Lëndët dhe notat</legend>
+            <div class="llogaritesi-rreshtat" id="llogaritesi-rreshtat">
+              <div class="rreshti" data-rreshti>
+                <div class="field">
+                  <label for="nota-1">Nota e lëndës 1 (6–10)</label>
+                  <input type="text" id="nota-1" name="nota-1" inputmode="numeric" autocomplete="off" placeholder="p.sh. 9" data-nota>
+                </div>
+                <div class="field">
+                  <label for="ects-1">ECTS e lëndës 1</label>
+                  <input type="text" id="ects-1" name="ects-1" inputmode="numeric" autocomplete="off" placeholder="p.sh. 6" data-ects>
+                </div>
+                <div class="rreshti-veprimi">
+                  <button type="button" class="btn btn-quiet" data-hiq>Hiq lëndën 1</button>
+                </div>
+              </div>
+              <div class="rreshti" data-rreshti>
+                <div class="field">
+                  <label for="nota-2">Nota e lëndës 2 (6–10)</label>
+                  <input type="text" id="nota-2" name="nota-2" inputmode="numeric" autocomplete="off" placeholder="p.sh. 8" data-nota>
+                </div>
+                <div class="field">
+                  <label for="ects-2">ECTS e lëndës 2</label>
+                  <input type="text" id="ects-2" name="ects-2" inputmode="numeric" autocomplete="off" placeholder="p.sh. 5" data-ects>
+                </div>
+                <div class="rreshti-veprimi">
+                  <button type="button" class="btn btn-quiet" data-hiq>Hiq lëndën 2</button>
+                </div>
+              </div>
+              <div class="rreshti" data-rreshti>
+                <div class="field">
+                  <label for="nota-3">Nota e lëndës 3 (6–10)</label>
+                  <input type="text" id="nota-3" name="nota-3" inputmode="numeric" autocomplete="off" placeholder="p.sh. 10" data-nota>
+                </div>
+                <div class="field">
+                  <label for="ects-3">ECTS e lëndës 3</label>
+                  <input type="text" id="ects-3" name="ects-3" inputmode="numeric" autocomplete="off" placeholder="p.sh. 4" data-ects>
+                </div>
+                <div class="rreshti-veprimi">
+                  <button type="button" class="btn btn-quiet" data-hiq>Hiq lëndën 3</button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Llogarit mesataren</button>
+            <button type="button" class="btn btn-secondary" id="shto-lende">Shto lëndë</button>
+            <button type="button" class="btn btn-secondary" id="pastro-llogaritesin">Pastro fushat</button>
+          </div>
+
+          <div id="llogaritesi-pergjigjja" aria-live="polite">
+            <ul class="lista-gabimeve" id="llogaritesi-gabimet" hidden></ul>
+            <div class="rezultati" id="llogaritesi-rezultati" hidden>
+              <h3>Rezultati</h3>
+              <p class="rezultati-vlera" id="rezultati-mesatarja">0.00</p>
+              <p class="rezultati-detaje" id="rezultati-detajet"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SEMS 2.0 — projekt studentor, Programimi në WWW 2026.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Ballina</a></li>
+        <li><a href="katalogu.html">Katalogu</a></li>
+        <li><a href="kontakti.html">Kontakti</a></li>
+        <li><a href="https://sems-2-0-client.vercel.app/" target="_blank" rel="noopener">Hyr në portal</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
