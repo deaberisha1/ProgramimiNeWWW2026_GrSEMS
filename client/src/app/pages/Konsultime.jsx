@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Calendar, Clock, MapPin, User, CalendarRange, X, CheckCircle2, XCircle } from "lucide-react";
 import { SmartSearch } from "../components/SmartSearch";
 import { consultationProfessors as professors, bookedSlots, consultations as myConsultations } from "../data/student";
-import { api } from "../../api";
 import "./Konsultime.css";
 
 const statusCfg = {
@@ -48,21 +47,15 @@ export function Konsultime() {
 
   async function handleSubmit() {
     if (!activeProf || !canSubmit) return;
-    let newReq;
-    try {
-      // save the booking on the server
-      newReq = await api.post("/student/consultations", {
-        prof: activeProf.name,
-        subject: activeProf.subject,
-        date: selectedDate,
-        slot: selectedSlot,
-        room: activeProf.room,
-        reason: arsyeja,
-      });
-    } catch (err) {
-      showToast(err.message);
-      return;
-    }
+    const newReq = {
+      id: "KSL-" + Date.now(),
+      prof: activeProf.name,
+      subject: activeProf.subject,
+      date: selectedDate,
+      slot: selectedSlot,
+      room: activeProf.room,
+      status: "Në pritje",
+    };
     myConsultations.unshift(newReq);
     setMyRequests([...myConsultations]);
     setActiveProf(null);
@@ -72,13 +65,8 @@ export function Konsultime() {
     showToast("Kërkesa për konsultim u dërgua. Do të njoftoheni kur profesori të përgjigjet.");
   }
 
-  async function cancelRequest(id) {
-    try {
-      await api.delete(`/student/consultations/${id}`);
-    } catch (err) {
-      showToast(err.message);
-      return;
-    }
+  function cancelRequest(id) {
+    // local cancel
     setMyRequests((prev) => prev.filter((r) => r.id !== id));
     const idx = myConsultations.findIndex((r) => r.id === id);
     if (idx !== -1) myConsultations.splice(idx, 1);

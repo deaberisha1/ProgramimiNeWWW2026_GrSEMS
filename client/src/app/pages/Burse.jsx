@@ -1,6 +1,5 @@
 import { useState, useRef } from "react";
 import { X, Upload, CheckCircle2, Clock, XCircle, Download, FileText, Info } from "lucide-react";
-import { api } from "../../api";
 import "./Burse.css";
 
 const historyData = [
@@ -78,19 +77,7 @@ export function Burse() {
     if (sending) return;
     setSending(true);
     try {
-      await api.post("/student/requests", {
-        type: "Bursë",
-        details: {
-          banka,
-          iban: iban.replace(/\s/g, ""),
-          arsyeja,
-          dokumentet: [
-            docVer?.name,
-            docTran?.name,
-            docFam?.name,
-          ].filter(Boolean),
-        },
-      });
+      // local demo
       setShowModal(false);
       showToast("Aplikimi për bursë u dërgua me sukses. Do të njoftoheni kur të shqyrtohet.");
       setBanka(""); setIban(""); setArsyeja(""); setDocVer(null); setDocTran(null); setDocFam(null);

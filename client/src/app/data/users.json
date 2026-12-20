@@ -1,0 +1,4 @@
+[
+  { "id": "111", "name": "Arta Berisha", "role": "student", "password": "student123" },
+  { "id": "000", "name": "Prof. Dr. Korab Rrmoku", "role": "professor", "password": "profesor123" }
+]

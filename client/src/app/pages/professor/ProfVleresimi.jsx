@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Save, CheckCircle2 } from "lucide-react";
-import { api } from "../../../api";
 import { PROF_COURSES, STUDENTS_BY_COURSE } from "../../data/professor";
 import "./ProfVleresimi.css";
 
@@ -15,28 +14,11 @@ export function ProfVleresimi() {
 
   useEffect(() => {
     const students = STUDENTS_BY_COURSE[courseId] || [];
-    api.get(`/professor/assessments?courseId=${courseId}`).then((serverRows) => {
-      const byStudent = {};
-      for (const r of serverRows) byStudent[r.studentId] = r;
-      setRows(students.map((s) => {
-        const sr = byStudent[s.studentId];
-        return {
-          studentId: s.studentId,
-          name: s.name,
-          kuiz: sr?.kuiz ?? 0,
-          p1: sr?.p1 ?? 0,
-          p2: sr?.p2 ?? 0,
-          k1: sr?.k1 ?? 0,
-          k2: sr?.k2 ?? 0,
-        };
-      }));
-    }).catch(() => {
-      setRows(students.map((s) => ({
-        studentId: s.studentId,
-        name: s.name,
-        kuiz: 0, p1: 0, p2: 0, k1: 0, k2: 0,
-      })));
-    });
+    setRows(students.map((s) => ({
+      studentId: s.studentId,
+      name: s.name,
+      kuiz: 0, p1: 0, p2: 0, k1: 0, k2: 0,
+    })));
   }, [courseId]);
 
   const update = (idx, key, val) => {
@@ -50,19 +32,11 @@ export function ProfVleresimi() {
   const total = (r) => r.kuiz + r.p1 + r.p2 + r.k1 + r.k2;
   const status = (r) => (r.kuiz && r.p1 && r.p2 && r.k1 && r.k2 ? "Përfunduar" : "Në proces");
 
-  const save = async () => {
+  const save = () => {
     if (saving) return;
-    setSaving(true);
-    setMsg(null);
-    try {
-      await api.post("/professor/assessments", { courseId, rows });
-      setToast(true);
-      setTimeout(() => setToast(false), 3500);
-    } catch (e) {
-      setMsg(e.message);
-    } finally {
-      setSaving(false);
-    }
+    // local demo
+    setToast(true);
+    setTimeout(() => setToast(false), 3500);
   };
 
   const course = PROF_COURSES.find((c) => c.id === courseId);

@@ -4,7 +4,6 @@ import {
   Mail, Phone, MapPin, Clock, Key, Camera,
 } from "lucide-react";
 import { PROFESSOR } from "../../data/professor";
-import { api } from "../../../api";
 import "./ProfProfili.css";
 
 function ReadonlyField({ label, value, icon: Icon }) {
@@ -65,33 +64,16 @@ export function ProfProfili() {
     if (!changed || saving) return;
     setSaving(true);
     if (newPw) {
-      try {
-        await api.post("/auth/change-password", {
-          currentPassword: currentPw,
-          newPassword: newPw,
-        });
-        setPwMsg({ text: "Fjalëkalimi u ndryshua.", ok: true });
-        setCurrentPw(""); setNewPw("");
-      } catch (err) {
-        setPwMsg({ text: err.message, ok: false });
-        setSaving(false);
-        return;
-      }
+      await new Promise((r) => setTimeout(r, 500));
+      setPwMsg({ text: "Fjalëkalimi u ndryshua.", ok: true });
+      setCurrentPw(""); setNewPw("");
     }
     const profileChanged =
       emailPersonal !== initial.emailPersonal ||
       phone !== initial.phone ||
       office !== initial.office ||
       consultations !== initial.consultations;
-    if (profileChanged) {
-      try {
-        await api.patch("/professor/profile", { emailPersonal, phone, office, consultations });
-      } catch (err) {
-        setPwMsg({ text: err.message, ok: false });
-        setSaving(false);
-        return;
-      }
-    }
+    // local demo
     if (profileChanged) {
       Object.assign(PROFESSOR, { emailPersonal, phone, office, consultations });
       setInitial({ emailPersonal, phone, office, consultations });

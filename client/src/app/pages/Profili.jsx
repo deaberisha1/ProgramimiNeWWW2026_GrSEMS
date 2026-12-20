@@ -16,7 +16,6 @@ import {
   MapPin,
   Key,
 } from "lucide-react";
-import { api } from "../../api";
 import { profile } from "../data/student";
 
 import "./Profili.css";
@@ -130,10 +129,7 @@ function PasswordSection({ onChange }) {
     setLoading(true);
     setMsg({ text: "", ok: false });
     try {
-      await api.post("/auth/change-password", {
-        currentPassword: current,
-        newPassword: newPw,
-      });
+      await new Promise((r) => setTimeout(r, 500));
       setMsg({ text: "Fjalëkalimi u ndryshua me sukses.", ok: true });
       setCurrent(""); setNewPw(""); setConfirm("");
     } catch (err) {
@@ -220,11 +216,7 @@ export function Profili() {
     if (saving) return;
     setSaving(true);
     try {
-      await api.patch("/student/profile", {
-        emailPersonal,
-        telefon,
-        adresa,
-      });
+      // local demo
       profile.emailPersonal = emailPersonal;
       profile.telefon = telefon;
       profile.adresa = adresa;

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { AlertTriangle, CheckCircle2, X } from "lucide-react";
-import { api } from "../../../api";
 import { PROF_COURSES, STUDENTS_BY_COURSE } from "../../data/professor";
 import "./ProfNotat.css";
 
@@ -26,27 +25,13 @@ export function ProfNotat() {
 
   useEffect(() => {
     const students = STUDENTS_BY_COURSE[courseId] || [];
-    Promise.all([
-      api.get(`/professor/grades?courseId=${courseId}`).catch(() => []),
-      api.get(`/professor/assessments?courseId=${courseId}`).catch(() => []),
-    ]).then(([grades, assessments]) => {
-      const gradeMap = {};
-      for (const g of grades) gradeMap[g.studentId] = g;
-      const assessMap = {};
-      for (const a of assessments) assessMap[a.studentId] = a;
-      setRows(students.map((s) => {
-        const g = gradeMap[s.studentId];
-        const a = assessMap[s.studentId];
-        const continuous = a ? (a.kuiz + a.p1 + a.p2 + a.k1 + a.k2) : s.points;
-        return {
-          studentId: s.studentId,
-          name: s.name,
-          continuous,
-          exam: g?.exam ?? 0,
-          override: g?.override ?? undefined,
-        };
-      }));
-    });
+    setRows(students.map((s) => ({
+      studentId: s.studentId,
+      name: s.name,
+      continuous: s.points,
+      exam: 0,
+      override: undefined,
+    })));
   }, [courseId]);
 
   const updateExam = (idx, val) => {
@@ -61,30 +46,11 @@ export function ProfNotat() {
     setRows((prev) => prev.map((r, i) => (i === idx ? { ...r, override: v } : r)));
   };
 
-  const publish = async () => {
+  const publish = () => {
     setConfirm(false);
-    if (publishing) return;
-    setPublishing(true);
-    setMsg(null);
-    try {
-      const grades = rows.map((r) => {
-        const auto = gradeFor(r.exam);
-        const finalGrade = r.override ?? auto.grade;
-        return {
-          studentId: r.studentId,
-          exam: r.exam,
-          final: finalGrade,
-          override: r.override ?? null,
-        };
-      });
-      await api.post("/professor/grades", { courseId, grades });
-      setToast(true);
-      setTimeout(() => setToast(false), 3500);
-    } catch (e) {
-      setMsg(e.message);
-    } finally {
-      setPublishing(false);
-    }
+    // local demo
+    setToast(true);
+    setTimeout(() => setToast(false), 3500);
   };
 
   return (

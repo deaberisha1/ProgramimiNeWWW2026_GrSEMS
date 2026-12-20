@@ -12,7 +12,6 @@ import {
   Lock,
 } from "lucide-react";
 
-import { api } from "../../api";
 import "./Rivleresimi.css";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -188,15 +187,7 @@ export function Rivleresimi() {
     setSending(true);
     setMsg(null);
     try {
-      await api.post("/student/requests", {
-        type: "Rivlerësim",
-        details: {
-          lenda: selectedFormLenda,
-          semestri: formSemestri,
-          arsyeja: formArsyeja,
-          detaje: formDetaje,
-        },
-      });
+      // local demo
       setSubmitted(true);
       setShowForm(false);
       setMsg({ type: "ok", text: "Kërkesa u dërgua me sukses." });

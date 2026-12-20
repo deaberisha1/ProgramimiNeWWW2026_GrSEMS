@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { CreditCard, CheckCircle2, ChevronDown, AlertCircle, Upload, User, Hash, Phone, Mail, MapPin } from "lucide-react";
-import { api } from "../../api";
 import "./KerkeseKartele.css";
 
 const reasons = [
@@ -24,11 +23,11 @@ export function KerkeseKartele() {
     e.preventDefault();
     if (!arsyeja) return;
     setLoading(true);
-    api
-      .post("/student/requests", { type: "Kartelë e re", details: { reason: arsyeja, description: pershkrimi, address: adresa, phone: telefoni } })
-      .then(() => setSubmitted(true))
-      .catch((err) => alert(err.message))
-      .finally(() => setLoading(false));
+    // local demo
+    setTimeout(() => {
+      setSubmitted(true);
+      setLoading(false);
+    }, 500);
   };
 
   if (submitted) {

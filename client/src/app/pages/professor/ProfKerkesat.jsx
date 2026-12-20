@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Search, FileText, CheckCircle2, X, Paperclip } from "lucide-react";
 import { PROF_REQUESTS, PROF_COURSES } from "../../data/professor";
-import { api } from "../../../api";
 import "./ProfKerkesat.css";
 
 const TYPES = ["Të gjitha", "Rivlerësim", "Konsultime", "Ankesa"];
@@ -12,12 +11,7 @@ export function ProfKerkesat() {
   const [courseFilter, setCourseFilter] = useState("Të gjitha");
   const [requests, setRequests] = useState(PROF_REQUESTS);
 
-  useEffect(() => {
-    api.get("/professor/requests").then((data) => {
-      setRequests(data);
-      PROF_REQUESTS.splice(0, PROF_REQUESTS.length, ...data);
-    }).catch(() => {});
-  }, []);
+  useEffect(() => {}, []);
 
   const [decisionFor, setDecisionFor] = useState(null);
   const [note, setNote] = useState("");
@@ -43,15 +37,9 @@ export function ProfKerkesat() {
     return "prof-kerkesat-status-badge-3";
   };
 
-  const decide = async () => {
+  const decide = () => {
     if (!decisionFor) return;
-    const status = decisionFor.type === "approve" ? "Aprovuar" : "Refuzuar";
-    try {
-      await api.patch(`/professor/requests/${decisionFor.id}`, { status, note });
-    } catch (err) {
-      setToast(err.message);
-      return;
-    }
+    // local demo
     const updated = (prev) => prev.map((r) => (r.id === decisionFor.id ? { ...r, status: decisionFor.type === "approve" ? "Aprovuar" : "Refuzuar" } : r));
     setRequests(updated);
     PROF_REQUESTS.splice(0, PROF_REQUESTS.length, ...updated(PROF_REQUESTS));

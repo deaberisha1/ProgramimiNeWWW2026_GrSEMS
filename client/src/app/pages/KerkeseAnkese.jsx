@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Search, FilePlus2, ChevronLeft, ChevronRight, Eye, X } from "lucide-react";
-import { api } from "../../api";
 import "./KerkeseAnkese.css";
 
 const statusConfig = {
@@ -23,20 +22,7 @@ const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
 export function KerkeseAnkese() {
   const [requests, setRequests] = useState([]);
 
-  useEffect(() => {
-    api.get("/student/requests").then((data) => {
-      setRequests(
-        data.map((r) => ({
-          id: r.id,
-          iniciuesi: r.studentName || "",
-          titulli: r.details?.titulli || r.type,
-          data: r.createdAt ? new Date(r.createdAt).toLocaleDateString("sq-AL") : "",
-          cc: r.details?.cc || "",
-          statusi: r.status,
-        })),
-      );
-    }).catch(() => {});
-  }, []);
+  useEffect(() => {}, []);
 
   const [search, setSearch] = useState("");
   const [pageSize, setPageSize] = useState(10);
@@ -55,32 +41,19 @@ export function KerkeseAnkese() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
 
-  async function handleSubmit() {
+  function handleSubmit() {
     if (!form.titulli.trim()) return;
-    try {
-      const r = await api.post("/student/requests", {
-        type: "Ankesa",
-        details: {
-          titulli: form.titulli,
-          cc: form.cc,
-          pershkrim: form.pershkrim,
-        },
-      });
-      setRequests((prev) => [
-        {
-          id: r.id,
-          iniciuesi: r.studentName || "",
-          titulli: r.details?.titulli || r.type,
-          data: r.createdAt ? new Date(r.createdAt).toLocaleDateString("sq-AL") : "",
-          cc: r.details?.cc || "",
-          statusi: r.status,
-        },
-        ...prev,
-      ]);
-    } catch (err) {
-      alert(err.message);
-      return;
-    }
+    setRequests((prev) => [
+      {
+        id: "REQ-" + Date.now(),
+        iniciuesi: "Arta Berisha",
+        titulli: form.titulli,
+        data: new Date().toLocaleDateString("sq-AL"),
+        cc: form.cc,
+        statusi: "Në pritje",
+      },
+      ...prev,
+    ]);
     setShowModal(false);
     setForm({ titulli: "", cc: "", pershkrim: "" });
   }

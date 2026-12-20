@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Download, FileText, ChevronDown, Lock, Printer, Search } from "lucide-react";
-import { api } from "../../api";
 import "./Vertetimet.css";
 
 function DocumentPreview({ lloji, gjuha }) {
@@ -120,20 +119,21 @@ export function Vertetimet() {
   const [msg, setMsg] = useState(null);
   const [certificates, setCertificates] = useState([]);
 
-  useEffect(() => {
-    api.get("/student/certificates").then(setCertificates).catch(() => {});
-  }, []);
+  useEffect(() => {}, []);
 
   async function handleGenerate() {
     if (sending) return;
     setSending(true);
     setMsg(null);
     try {
-      const cert = await api.post("/student/certificates", {
+      const cert = {
+        id: "VRT-" + Date.now(),
         lloji,
         gjuha,
         arsyeja,
-      });
+        statusi: "E vlefshme",
+        createdAt: new Date().toISOString(),
+      };
       setCertificates((prev) => [cert, ...prev]);
       setMsg({ type: "ok", text: "Vërtetimi u gjenerua me sukses." });
       setArsyeja("");

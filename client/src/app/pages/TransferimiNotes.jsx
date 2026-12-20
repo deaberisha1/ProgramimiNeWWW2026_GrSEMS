@@ -1,6 +1,5 @@
 import { useState, useRef } from "react";
 import { ArrowRightLeft, CheckCircle2, ChevronDown, AlertCircle, Info, Search, Upload, X as XIcon, File } from "lucide-react";
-import { api } from "../../api";
 import "./TransferimiNotes.css";
 
 const lendetEfituara = [
@@ -69,11 +68,11 @@ export function TransferimiNotes() {
 
   const handleSubmit = () => {
     setLoading(true);
-    api
-      .post("/student/requests", { type: "Transferim i notave", details: { courses: selectedLendet.map((l) => ({ from: l.kodi, to: mappings[l.kodi] })), reason: arsyeja } })
-      .then(() => setSubmitted(true))
-      .catch((err) => alert(err.message))
-      .finally(() => setLoading(false));
+    // local demo
+    setTimeout(() => {
+      setSubmitted(true);
+      setLoading(false);
+    }, 500);
   };
 
   if (submitted) {

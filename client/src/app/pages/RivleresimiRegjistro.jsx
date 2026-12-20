@@ -11,8 +11,6 @@ import {
   BookOpen,
   Award,
 } from "lucide-react";
-import { api } from "../../api";
-
 import "./RivleresimiRegjistro.css";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -105,22 +103,7 @@ export function RivleresimiRegjistro() {
   const [msg, setMsg] = useState(null);
   const fileRef = useRef(null);
 
-  useEffect(() => {
-    api.get("/student/requests").then((data) => {
-      const rivleresime = data
-        .filter((r) => r.type === "Rivlerësim")
-        .map((r) => ({
-          id: r.id,
-          lenda: r.details?.lenda || r.type,
-          profesor: r.details?.profesor || "",
-          data: r.createdAt
-            ? new Date(r.createdAt).toLocaleDateString("sq-AL")
-            : "",
-          status: r.status,
-        }));
-      setSubmissions(rivleresime);
-    }).catch(() => {});
-  }, []);
+  useEffect(() => {}, []);
 
   const canSubmit =
     selectedCourse !== null &&
@@ -132,22 +115,14 @@ export function RivleresimiRegjistro() {
     setSending(true);
     setMsg(null);
     try {
-      const res = await api.post("/student/requests", {
-        type: "Rivlerësim",
-        details: {
-          lenda: selectedCourse.emri,
-          profesor: selectedCourse.profesor,
-          arsyeja,
-          detaje,
-        },
-      });
+      const id = "REQ-" + Date.now();
       setSubmissions((prev) => [
         {
-          id: res.id,
+          id,
           lenda: selectedCourse.emri,
           profesor: selectedCourse.profesor,
           data: new Date().toLocaleDateString("sq-AL"),
-          status: res.status || "Në pritje",
+          status: "Në pritje",
         },
         ...prev,
       ]);
