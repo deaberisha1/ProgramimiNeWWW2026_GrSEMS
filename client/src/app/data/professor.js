@@ -1,4 +1,4 @@
-import data from "./professor.json";
+import data from "./professor.json" with { type: "json" };
 
 export const PROFESSOR = { ...data.profile };
 export const PROF_COURSES = [...data.courses];

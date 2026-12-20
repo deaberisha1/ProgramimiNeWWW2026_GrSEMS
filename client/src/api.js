@@ -1,4 +1,4 @@
-import users from "./app/data/users.json";
+import users from "./app/data/users.json" with { type: "json" };
 
 const USER_KEY = "sems_user";
 

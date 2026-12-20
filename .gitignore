@@ -4,3 +4,7 @@ dist/
 .env
 .claude/
 *.log
+*.exe
+*.obj
+*.ilk
+*.pdb

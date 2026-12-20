@@ -1,5 +1,5 @@
-import data from "./student.json";
-import consultationsData from "./consultations.json";
+import data from "./student.json" with { type: "json" };
+import consultationsData from "./consultations.json" with { type: "json" };
 
 export const profile = { ...data.profile };
 export const upcomingExams = [...data.upcomingExams];
