@@ -1,0 +1,47 @@
+/* Print styles */
+.vertetimet-print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  .main-layout-box,
+  .main-layout-row-2,
+  .main-layout-row-4,
+  .main-layout-overlay {
+    display: none !important;
+  }
+
+  .vertetimet-print-only {
+    display: block;
+  }
+
+  body.print-certificate * {
+    visibility: hidden;
+  }
+
+  body.print-certificate .vertetimet-stack,
+  body.print-certificate .vertetimet-stack * {
+    visibility: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Keeps a positioned parent from offsetting or clipping the certificate */
+  body.print-certificate :has(.vertetimet-stack) {
+    position: static !important;
+    transform: none !important;
+  }
+
+  body.print-certificate .vertetimet-stack {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+}

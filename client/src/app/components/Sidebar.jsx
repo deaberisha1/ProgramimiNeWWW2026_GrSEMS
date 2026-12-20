@@ -244,6 +244,7 @@ export function Sidebar({ mobile, onClose }) {
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="sidebar-btn"
+              aria-label="Ndrysho temën"
             >
               {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -251,6 +252,7 @@ export function Sidebar({ mobile, onClose }) {
               <button
                 onClick={onClose}
                 className="sidebar-btn"
+                aria-label="Mbyll menynë"
               >
                 <X size={16} />
               </button>
@@ -273,7 +275,7 @@ export function Sidebar({ mobile, onClose }) {
               onChange={(e) => setSearch(e.target.value)}
               onFocus={() => setSearchFocused(true)}
               onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
-              placeholder="Kërko..."
+              placeholder="Kërko në meny"
               className="sidebar-input"
             />
             {search && (

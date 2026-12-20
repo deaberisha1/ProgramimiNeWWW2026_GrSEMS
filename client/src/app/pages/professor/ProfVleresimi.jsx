@@ -4,6 +4,7 @@ import { PROF_COURSES, STUDENTS_BY_COURSE } from "../../data/professor";
 import "./ProfVleresimi.css";
 
 const MAXES = { kuiz: 10, p1: 20, p2: 20, k1: 25, k2: 25 };
+const LABELS = { kuiz: "Kuiz", p1: "Projekti 1", p2: "Projekti 2", k1: "Kolokfiumi 1", k2: "Kolokfiumi 2" };
 
 export function ProfVleresimi() {
   const [courseId, setCourseId] = useState(PROF_COURSES[0].id);
@@ -67,26 +68,29 @@ export function ProfVleresimi() {
 
       <div className="prof-vleresimi-scroll">
         <table className="prof-vleresimi-table">
+        <caption className="sr-only">Vlerësimi i vazhdueshëm sipas studentëve</caption>
           <thead>
             <tr className="prof-vleresimi-row-2">
-              <th className="prof-vleresimi-th">Studenti</th>
-              <th className="prof-vleresimi-th-2">Kuiz<br/><span className="prof-vleresimi-text-2">/10</span></th>
-              <th className="prof-vleresimi-th-2">Projekti 1<br/><span className="prof-vleresimi-text-2">/20</span></th>
-              <th className="prof-vleresimi-th-2">Projekti 2<br/><span className="prof-vleresimi-text-2">/20</span></th>
-              <th className="prof-vleresimi-th-2">Kolokf. 1<br/><span className="prof-vleresimi-text-2">/25</span></th>
-              <th className="prof-vleresimi-th-2">Kolokf. 2<br/><span className="prof-vleresimi-text-2">/25</span></th>
-              <th className="prof-vleresimi-th-2">Totali</th>
-              <th className="prof-vleresimi-th-2">Statusi</th>
+              <th scope="col" className="prof-vleresimi-th">Studenti</th>
+              <th scope="col" className="prof-vleresimi-th-2">Kuiz<br/><span className="prof-vleresimi-text-2">/10</span></th>
+              <th scope="col" className="prof-vleresimi-th-2">Projekti 1<br/><span className="prof-vleresimi-text-2">/20</span></th>
+              <th scope="col" className="prof-vleresimi-th-2">Projekti 2<br/><span className="prof-vleresimi-text-2">/20</span></th>
+              <th scope="col" className="prof-vleresimi-th-2">Kolokf. 1<br/><span className="prof-vleresimi-text-2">/25</span></th>
+              <th scope="col" className="prof-vleresimi-th-2">Kolokf. 2<br/><span className="prof-vleresimi-text-2">/25</span></th>
+              <th scope="col" className="prof-vleresimi-th-2">Totali</th>
+              <th scope="col" className="prof-vleresimi-th-2">Statusi</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r, idx) => (
               <tr key={r.studentId} className="prof-vleresimi-row-3">
-                <td className="prof-vleresimi-cell">{r.name}</td>
+                <th scope="row" className="prof-vleresimi-cell">{r.name}</th>
                 {(["kuiz", "p1", "p2", "k1", "k2"]).map((k) => (
                   <td key={k} className="prof-vleresimi-cell-2">
                     <input
                       type="number"
+                      inputMode="numeric"
+                      aria-label={LABELS[k] + ", " + r.name}
                       min={0}
                       max={MAXES[k]}
                       value={r[k]}

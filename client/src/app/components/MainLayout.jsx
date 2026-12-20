@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Outlet, NavLink } from "react-router";
 import { Sidebar } from "./Sidebar";
 import { Breadcrumb } from "./Breadcrumb";
@@ -11,6 +11,17 @@ import "./MainLayout.css";
 export function MainLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { role } = useRole();
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [sidebarOpen]);
 
   const studentBottomNav = [
     { icon: Home, label: "Ballina", path: "/" },
@@ -34,13 +45,18 @@ export function MainLayout() {
       className="main-layout-row"
       style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
     >
+      <a href="#main-content" className="main-layout-skip">
+        Kalo te përmbajtja
+      </a>
+
       {/* Desktop Sidebar */}
-      <div
+      <aside
         className="main-layout-box"
         style={{ width: "240px" }}
+        aria-label="Menyja kryesore"
       >
         <Sidebar />
-      </div>
+      </aside>
 
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
@@ -60,12 +76,14 @@ export function MainLayout() {
       {/* Main content */}
       <div className="main-layout-stack-2">
         {/* Mobile top bar */}
-        <div
+        <header
           className="main-layout-row-2"
         >
           <button
             onClick={() => setSidebarOpen(true)}
             className="main-layout-btn"
+            aria-label="Hap menynë"
+            aria-expanded={sidebarOpen}
           >
             <Menu size={20} className="main-layout-icon" />
           </button>
@@ -78,18 +96,19 @@ export function MainLayout() {
             <span className="main-layout-text-2">SEMS</span>
           </div>
           <div className="main-layout-box-2" />
-        </div>
+        </header>
 
         {/* Page content */}
-        <div className="main-layout-scroll">
+        <main id="main-content" tabIndex={-1} className="main-layout-scroll">
           {role === "professor" && <ProfTopBar />}
           <Breadcrumb />
           <Outlet />
-        </div>
+        </main>
 
         {/* Mobile bottom nav */}
-        <div
+        <nav
           className="main-layout-row-4"
+          aria-label="Navigimi i shpejtë"
         >
           {bottomNav.map((item) => (
             <NavLink
@@ -108,7 +127,7 @@ export function MainLayout() {
               )}
             </NavLink>
           ))}
-        </div>
+        </nav>
       </div>
 
       <AccessibilityPanel />

@@ -209,7 +209,26 @@
 .dark .main-layout-text-7 {
   color: var(--gray-550);
 }
+/**/
+.main-layout-skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--blue);
+  color: #fff;
+  border-radius: var(--radius-md, 0.375rem);
+}
 
+.main-layout-skip:focus {
+  top: 8px;
+}
+
+.main-layout-scroll:focus {
+  outline: none;
+}
+/**/
 /* ---------- Responsive ---------- */
 
 @media (min-width: 1024px) {

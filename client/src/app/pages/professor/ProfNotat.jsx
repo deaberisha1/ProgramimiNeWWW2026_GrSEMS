@@ -82,21 +82,22 @@ export function ProfNotat() {
             </button>
           ))}
         </div>
-        <select value={session} onChange={(e) => setSession(e.target.value)} className="prof-notat-select">
+        <select aria-label="Afati i provimit" value={session} onChange={(e) => setSession(e.target.value)} className="prof-notat-select">
           {SESSIONS.map((s) => <option key={s}>{s}</option>)}
         </select>
       </div>
 
       <div className="prof-notat-scroll">
         <table className="prof-notat-table">
+          <caption className="sr-only">Notat përfundimtare</caption>
           <thead>
             <tr className="prof-notat-row-3">
-              <th className="prof-notat-th">Studenti</th>
-              <th className="prof-notat-th-2">Vazhdueshmëria</th>
-              <th className="prof-notat-th-2">Provimi (max 100)</th>
-              <th className="prof-notat-th-2">Nota (auto)</th>
-              <th className="prof-notat-th-2">Override</th>
-              <th className="prof-notat-th-2">Statusi</th>
+              <th scope="col" className="prof-notat-th">Studenti</th>
+              <th scope="col" className="prof-notat-th-2">Vazhdueshmëria</th>
+              <th scope="col" className="prof-notat-th-2">Provimi (max 100)</th>
+              <th scope="col" className="prof-notat-th-2">Nota (auto)</th>
+              <th scope="col" className="prof-notat-th-2">Override</th>
+              <th scope="col" className="prof-notat-th-2">Statusi</th>
             </tr>
           </thead>
           <tbody>
@@ -106,17 +107,30 @@ export function ProfNotat() {
               const finalStatus = finalGrade >= 6 ? "Kaluar" : "Mbetur";
               return (
                 <tr key={r.studentId} className="prof-notat-row-4">
-                  <td className="prof-notat-cell">
+                  <th scope="row" className="prof-notat-cell">
                     <div className="prof-notat-text-3">{r.name}</div>
                     <div className="prof-notat-text-4">{r.studentId}</div>
-                  </td>
+                  </th>
                   <td className="prof-notat-cell-2">{r.continuous}/100</td>
                   <td className="prof-notat-cell-3">
-                    <input type="number" min={0} max={100} value={r.exam} onChange={(e) => updateExam(idx, e.target.value)} className="prof-notat-input" />
+                    <input type="number" 
+                           inputMode="numeric" 
+                           aria-label={"Provimi, " + r.name}
+                           min={0} 
+                           max={100} 
+                           value={r.exam} 
+                           onChange={(e) => updateExam(idx, e.target.value)} 
+                           className="prof-notat-input" />
                   </td>
                   <td className="prof-notat-cell-4">{auto.grade}</td>
                   <td className="prof-notat-cell-3">
-                    <input type="number" min={5} max={10} value={r.override ?? ""} onChange={(e) => updateOverride(idx, e.target.value)} placeholder="—" className="prof-notat-input-2" />
+                    <input type="number" 
+                           inputMode="numeric" aria-label={"Override, " + r.name}
+                           min={5} max={10} 
+                           value={r.override ?? ""} 
+                           onChange={(e) => updateOverride(idx, e.target.value)} 
+                           placeholder="—" 
+                           lassName="prof-notat-input-2" />
                   </td>
                   <td className="prof-notat-cell-3">
                     <span className={`prof-notat-badge ${
