@@ -2,7 +2,9 @@
 
 .main-layout-row {
   display: flex;
+  position: relative;   
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background-color: var(--gray-100);
   color: var(--gray-900);

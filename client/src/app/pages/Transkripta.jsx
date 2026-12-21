@@ -353,7 +353,9 @@ export function Transkripta() {
             ))}
           </div>
         </div>
-        <MesatarjaSimulator lendet={allResults} />    
+        <div className="llogaritesi" >
+          <MesatarjaSimulator lendet={allResults} />    
+        </div>
         {/* REZULTATET — interactive filter chips */}
         <div className="transkripta-box-5">
           <div className="transkripta-row-4">

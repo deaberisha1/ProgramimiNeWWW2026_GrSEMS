@@ -138,7 +138,23 @@ export function Vertetimet() {
   const [msg, setMsg] = useState(null);
   const [certificates, setCertificates] = useState([]);
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+  const beforePrint = () => {
+    document.body.classList.add("print-certificate");
+  };
+
+  const afterPrint = () => {
+    document.body.classList.remove("print-certificate");
+  };
+
+  window.addEventListener("beforeprint", beforePrint);
+  window.addEventListener("afterprint", afterPrint);
+
+  return () => {
+    window.removeEventListener("beforeprint", beforePrint);
+    window.removeEventListener("afterprint", afterPrint);
+  };
+}, []);
 
   async function handleGenerate() {
     if (sending) return;
