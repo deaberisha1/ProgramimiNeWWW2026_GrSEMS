@@ -83,30 +83,40 @@ u bashkua perseri ne `main` per permiresimet e qasshmerise te formularit (commit
 
 ## Burimet dhe licencat e imazheve
 
-Te kater imazhet jane SVG origjinale, te vizatuara nga grupi me dore ne kod:
+Te kater imazhet jane SVG origjinale, te punuara se bashku me AI:
 `logo-sems.svg`, `hero-studimet.svg`, `katalogu-kerkimi.svg`, `kontakti-mesazhi.svg`.
-Nuk perdoret asnje imazh nga interneti, asnje hotlink dhe asnje stock photo, prandaj nuk
-ka licence te palodhur te trete. Imazhet mund te riperdoren lirisht brenda projektit.
 
 ## Deklarimi i perdorimit te AI-se
 
-Per kete projekt eshte perdorur **Claude Code (Anthropic)**. AI-ja ndihmoi te:
+Per kete projekt eshte perdorur **Claude**.
+Puna qe e kemi bere vete:
+- nje pjese te portalit React ne `client/` — komponentet, routing-u, faqet e studentit dhe te
+  profesorit, tabelat e renditshme, Toast-i, simulatori i mesatares dhe unit testet,
+- design system-i i projektit: ngjyrat, tipografia dhe radius-at, te cilat faqet publike
+  i trashegojne nga portali,
+- te gjitha vendimet e arkitektures,
+- permbajtjes se gjashte lendeve dhe e fushave te formularit,
+- testimi dhe verifikimi i cdo ndryshimi para se te pranohej.
 
-- struktura fillestare e tri faqeve HTML dhe e stylesheet-it,
+Ku na ka ndihmuar AI-ja:
+- shkrimi i kodit fillestar te tri faqeve publike, te `css/style.css` dhe te
+  `js/script.js` sipas kerkesave qe i percaktuam ne,
+- gjenerimi i kater SVG-ve sipas pershkrimit tone,
 - rishkrimi i logjikes se mesatares nga React ne JavaScript i paster,
-- migrimi i portalit nga Express + MongoDB ne frontend-only me JSON,
-- zgjidhja e konflikteve gjate bashkimit te degeve.
+- shkrimi i JSON files,
+- zgjidhja e konflikteve gjate bashkimit te branches `nysret` dhe `dion/frontend`.
 
-Cdo gje eshte verifikuar nga grupi: faqet jane hapur ne browser dhe jane testuar ne
-gjeresi 360px dhe 1000px, kerkimi dhe filtrimi jane provuar me rezultate dhe pa
-rezultate, formulari eshte testuar me te dhena te gabuara dhe te sakta, llogaritesi eshte
-provuar me note 11 dhe me ECTS bosh, navigimi eshte bere vetem me Tab, dhe burimi i
-HTML-se eshte kontrolluar qe gjashte kartelat te jene vertet ne HTML. Build-i dhe te 13
-unit testet e portalit jane ekzekutuar dhe kalojne.
+Cfare kemi verifikuar: faqet jane hapur ne browser dhe jane testuar ne gjeresi 360px dhe
+1000px, kerkimi dhe filtrimi jane provuar me rezultate dhe pa rezultate, formulari eshte
+testuar me te dhena te gabuara dhe te sakta, llogaritesi eshte provuar me note 11 dhe me
+ECTS bosh, navigimi eshte bere vetem me Tab, dhe burimi i HTML-se eshte kontrolluar qe
+gjashte kartelat te jene vertet ne HTML. Build-i dhe te 13 unit testet e portalit jane
+ekzekutuar dhe kalojne. Secili anetar i grupit e kupton dhe mund ta shpjegoje kodin qe
+i takon.
 
 ## Portali React ne client/
 
-Portali eshte i publikuar ne https://sems-2-0-client.vercel.app/ dhe linku **Hyr ne portal**
+Portali eshte i publikuar ne https://sems-2-0-client-c9g4qvzgv-kod-3.vercel.app/ dhe linku **Hyr ne portal**
 ne menyne e cdo faqeje publike con atje, ne nje tab te ri.
 
 Mund te startohet edhe lokalisht:
@@ -126,3 +136,4 @@ Hapet ne http://localhost:5173
 
 Build-i i portalit: `npm run build --prefix client`, output ne `client/dist`.
 Testet: `npm test --prefix client`.
+.

@@ -252,54 +252,27 @@
     var detajetRezultatit = zgjidh("#rezultati-detajet");
     var numeruesiRreshtave = zgjidhTeGjitha("[data-rreshti]", mbajtesi).length;
 
-    function krijoFushe(identifikuesi, etiketa, vendmbajtesi, shenja) {
-      var mbeshtjellesi = document.createElement("div");
-      mbeshtjellesi.className = "field";
-
-      var etiketaFushes = document.createElement("label");
-      etiketaFushes.setAttribute("for", identifikuesi);
-      etiketaFushes.textContent = etiketa;
-
-      var fusha = document.createElement("input");
-      fusha.type = "text";
-      fusha.id = identifikuesi;
-      fusha.name = identifikuesi;
-      fusha.placeholder = vendmbajtesi;
-      fusha.setAttribute("inputmode", "numeric");
-      fusha.setAttribute("autocomplete", "off");
-      fusha.setAttribute(shenja, "");
-
-      mbeshtjellesi.appendChild(etiketaFushes);
-      mbeshtjellesi.appendChild(fusha);
-
-      return mbeshtjellesi;
-    }
-
     function shtoRresht() {
       numeruesiRreshtave += 1;
       var numri = numeruesiRreshtave;
 
-      var rreshti = document.createElement("div");
-      rreshti.className = "rreshti";
-      rreshti.setAttribute("data-rreshti", "");
+      mbajtesi.insertAdjacentHTML("beforeend", `
+        <div class="rreshti" data-rreshti>
+          <div class="field">
+            <label for="nota-${numri}">Nota e lëndës ${numri} (6–10)</label>
+            <input type="text" id="nota-${numri}" name="nota-${numri}" inputmode="numeric" autocomplete="off" placeholder="p.sh. 9" data-nota>
+          </div>
+          <div class="field">
+            <label for="ects-${numri}">ECTS e lëndës ${numri}</label>
+            <input type="text" id="ects-${numri}" name="ects-${numri}" inputmode="numeric" autocomplete="off" placeholder="p.sh. 6" data-ects>
+          </div>
+          <div class="rreshti-veprimi">
+            <button type="button" class="btn btn-quiet" data-hiq>Hiq lëndën ${numri}</button>
+          </div>
+        </div>
+      `);
 
-      rreshti.appendChild(krijoFushe("nota-" + numri, "Nota e lëndës " + numri + " (6–10)", "p.sh. 9", "data-nota"));
-      rreshti.appendChild(krijoFushe("ects-" + numri, "ECTS e lëndës " + numri, "p.sh. 6", "data-ects"));
-
-      var veprimi = document.createElement("div");
-      veprimi.className = "rreshti-veprimi";
-
-      var butoniHiq = document.createElement("button");
-      butoniHiq.type = "button";
-      butoniHiq.className = "btn btn-quiet";
-      butoniHiq.textContent = "Hiq lëndën " + numri;
-      butoniHiq.setAttribute("data-hiq", "");
-
-      veprimi.appendChild(butoniHiq);
-      rreshti.appendChild(veprimi);
-      mbajtesi.appendChild(rreshti);
-
-      zgjidh("[data-nota]", rreshti).focus();
+      zgjidh("[data-nota]", mbajtesi.lastElementChild).focus();
     }
 
     function lexoLendet() {
