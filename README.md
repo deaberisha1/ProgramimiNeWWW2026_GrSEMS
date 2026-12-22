@@ -69,17 +69,25 @@ build step.
 
 ## Ndarja e punes
 
-| Kush | Cfare | Commit-et |
-|---|---|---|
-| Dion | Backend-i fillestar, validimi, struktura semantike e faqeve, tabelat e renditshme, simulatori i mesatares dhe unit testet; rregullat e printimit per Transkripten dhe Vertetimet dhe overflow-i i layout-it kryesor ne portal | `03ff3db`, `2c18abf`, `bf4b1a9`, `5764ead`, `e0040c4`, `43a2fd6` |
-| Nysret | Meta tags dhe favicon, labels dhe aria-label per filtrat, caption dhe scope ne tabela, elementet semantike, faqja 404; aria-live te permbledhja dhe role="alert" te gabimet e formularit te kontaktit | `0d51f4a`, `33d6ff0`, `fa1dcec`, `8d4ec2e`, `94ee969` |
-| Dea | Migrimi ne frontend-only me JSON, konfigurimi per Vercel, faqet publike ne root me katalogun, formularin dhe llogaritesin, rregullimi i diakritikeve ne tekstin e faqeve, print stylesheet per faqet publike | `9ecebf3`, `4bab16b`, `6851625`, `24cd5be` |
+**Dion** — komponentet e portalit (Toast, FormField, SortableTh), tabelat e renditshme,
+simulatori i mesatares, unit testet, layout-i semantik me skip link dhe sticky column,
+rregullat e printimit per Transkripten dhe Vertetimet: `bf4b1a9`, `5764ead`, `e0040c4`,
+`43a2fd6`
 
-Puna e perbashket: bashkimi i degeve `nysret` dhe `dion/frontend` ne `main` u be bashke,
-duke zgjidhur konfliktet ne `Konsultime.jsx`, `Pagesat.jsx`, `Vertetimet.jsx`,
-`ProfStudentet.jsx` dhe `package.json` (commit-et `daf0c3b` dhe `e212491`). Dega `nysret`
-u bashkua perseri ne `main` per permiresimet e qasshmerise te formularit (commit-i
-`2ce7301`). Dizajni i faqeve publike u dakordua ne grup qe te perputhet me portalin.
+**Nysret** — favicon, theme-color dhe Open Graph meta tags, labels dhe aria-label per
+filtrat, caption dhe scope ne tabela, elementet semantike article/header/section, faqja
+404, aria-live dhe role="alert" te formulari i kontaktit: `0d51f4a`, `33d6ff0`,
+`fa1dcec`, `8d4ec2e`, `94ee969`
+
+**Dea** — backend-i fillestar me validim dhe API teste, migrimi ne frontend-only me JSON,
+konfigurimi per Vercel, faqet publike ne root me katalogun, formularin dhe llogaritesin,
+diakritiket, print stylesheet per faqet publike: `03ff3db`, `2c18abf`, `9ecebf3`,
+`4bab16b`, `03c4aaa`, `6851625`, `24cd5be`, `6298ff0`
+
+**Puna e perbashket** — bashkimi i degeve `nysret` dhe `dion/frontend` ne `main`, duke
+zgjidhur konfliktet ne `Konsultime.jsx`, `Pagesat.jsx`, `Vertetimet.jsx`,
+`ProfStudentet.jsx` dhe `package.json`: `daf0c3b`, `e212491`, `2ce7301`. Dizajni i faqeve
+publike u dakordua ne grup qe te perputhet me portalin.
 
 ## Burimet dhe licencat e imazheve
 
