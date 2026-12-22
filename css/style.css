@@ -773,3 +773,48 @@ h3 {
     gap: 3rem;
   }
 }
+
+@media print {
+  :root {
+    --background: #FFFFFF;
+    --foreground: #000000;
+    --text-secondary: #000000;
+    --gray-500: #000000;
+    --gray-600: #000000;
+    --gray-700: #000000;
+    --gray-900: #000000;
+  }
+
+  .site-header,
+  .site-footer,
+  .btn,
+  fieldset,
+  .rezultatet-info {
+    display: none;
+  }
+
+  body {
+    color: #000000;
+    background-color: #FFFFFF;
+  }
+
+  main,
+  .container {
+    max-width: none;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .card {
+    border: 1px solid var(--gray-300);
+    border-radius: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.875em;
+    word-break: break-all;
+  }
+}
