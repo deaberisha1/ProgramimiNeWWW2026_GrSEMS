@@ -71,14 +71,15 @@ build step.
 
 | Kush | Cfare | Commit-et |
 |---|---|---|
-| Dion | Backend-i fillestar, validimi, struktura semantike e faqeve, tabelat e renditshme, simulatori i mesatares dhe unit testet | `03ff3db`, `2c18abf`, `bf4b1a9`, `5764ead`, `e0040c4` |
-| Nysret | Meta tags dhe favicon, labels dhe aria-label per filtrat, caption dhe scope ne tabela, elementet semantike, faqja 404 | `0d51f4a`, `33d6ff0`, `fa1dcec`, `8d4ec2e` |
-| Dea | Migrimi ne frontend-only me JSON, konfigurimi per Vercel, faqet publike ne root | `9ecebf3`, `4bab16b` |
+| Dion | Backend-i fillestar, validimi, struktura semantike e faqeve, tabelat e renditshme, simulatori i mesatares dhe unit testet; rregullat e printimit per Transkripten dhe Vertetimet dhe overflow-i i layout-it kryesor ne portal | `03ff3db`, `2c18abf`, `bf4b1a9`, `5764ead`, `e0040c4`, `43a2fd6` |
+| Nysret | Meta tags dhe favicon, labels dhe aria-label per filtrat, caption dhe scope ne tabela, elementet semantike, faqja 404; aria-live te permbledhja dhe role="alert" te gabimet e formularit te kontaktit | `0d51f4a`, `33d6ff0`, `fa1dcec`, `8d4ec2e`, `94ee969` |
+| Dea | Migrimi ne frontend-only me JSON, konfigurimi per Vercel, faqet publike ne root me katalogun, formularin dhe llogaritesin, rregullimi i diakritikeve ne tekstin e faqeve, print stylesheet per faqet publike | `9ecebf3`, `4bab16b`, `6851625`, `24cd5be` |
 
 Puna e perbashket: bashkimi i degeve `nysret` dhe `dion/frontend` ne `main` u be bashke,
 duke zgjidhur konfliktet ne `Konsultime.jsx`, `Pagesat.jsx`, `Vertetimet.jsx`,
-`ProfStudentet.jsx` dhe `package.json` (commit-et `daf0c3b` dhe `e212491`). Dizajni i
-faqeve publike u dakordua ne grup qe te perputhet me portalin.
+`ProfStudentet.jsx` dhe `package.json` (commit-et `daf0c3b` dhe `e212491`). Dega `nysret`
+u bashkua perseri ne `main` per permiresimet e qasshmerise te formularit (commit-i
+`2ce7301`). Dizajni i faqeve publike u dakordua ne grup qe te perputhet me portalin.
 
 ## Burimet dhe licencat e imazheve
 
